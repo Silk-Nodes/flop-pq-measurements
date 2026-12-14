@@ -17,7 +17,7 @@ Everything here reads the chain through a public RPC. Nothing signs or sends a t
 | `computeChannel.daRetention` | 1,209,600 blocks | `windows.mjs` |
 | Dispute calls carry their own evidence | `respond_dispute`: leaf, `enclave_sig`, Merkle path; `settle` and `force_settle`: verified turns | `windows.mjs` |
 | `ValidatorAttestation` | 275 B, signature a raw `[u8;64]`, threshold 666,666,666 per billion | `attestations.mjs` |
-| `flopPoui` calls in sampled blocks | 0 in 360 (last 300, plus 60 spread over history) | `attestations.mjs` |
+| `flopPoui` calls in sampled blocks | 0 in 360 pinned blocks: 1,398,142 to 1,398,441 plus 60 spread back to block 1, each decoded with its own runtime (7 spec versions, 0 undecoded); heights and hashes in `results/attestations-blocks-2026-12-14.ndjson` | `attestations.mjs` |
 
 Traffic sample used in the issue (13 Dec 2026, 100 blocks, 203 s): 3,565,854 B, 10,122 signed transactions, 2,716 opens, 1,083 settles, 1,752 verified turns, 81% sr25519 and 19% ed25519 over 20 blocks. A 30-block run with `blocks.mjs` on 14 Dec shows traffic about 40 to 50% higher, so the per-day figures in the issue are a floor. See `results/`.
 
@@ -45,7 +45,7 @@ export FLOP_RPC_WS=wss://your-flop-rpc
 node scripts/census.mjs
 node scripts/windows.mjs
 N=30 node scripts/blocks.mjs
-N=300 SPREAD=60 node scripts/attestations.mjs
+N=300 SPREAD=60 HEAD=1398441 OUT=check.ndjson node scripts/attestations.mjs
 ```
 
 `FLOP_RPC_WS` is any FLOP testnet RPC websocket. Each script prints JSON with the runtime version it read.
