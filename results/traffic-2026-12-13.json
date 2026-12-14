@@ -1,0 +1,18 @@
+{
+  "runtime": "flop-testnet 1014049",
+  "measuredAt": "2026-12-13",
+  "blocks": 100,
+  "seconds": 203,
+  "bytes": 3565854,
+  "signed": 10122,
+  "opens": 2716,
+  "settles": 1083,
+  "verifiedTurns": 1752,
+  "signatureMix20Blocks": { "sr25519": 276, "ed25519": 66 },
+  "forceBatchPer100Blocks": 454,
+  "batchAllPer100Blocks": 32,
+  "averageFeeFLOP10Blocks": 0.0981,
+  "lengthToFeePerByte": "5000000",
+  "normalBlockLength": 3932160,
+  "note": "13 Dec run used for the issue; the original script was rewritten as scripts/blocks.mjs"
+}

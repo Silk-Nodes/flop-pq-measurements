@@ -1,0 +1,10 @@
+{
+  "name": "flop-pq-measurements",
+  "version": "1.0.0",
+  "description": "Read-only post-quantum measurements of FLOP's public testnet",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@polkadot/api": "^17.0.2" }
+}

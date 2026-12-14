@@ -1,0 +1,78 @@
+{
+  "runtime": "flop-testnet 1014049",
+  "constants": {
+    "referenda.undecidingTimeout": "1209600",
+    "syntheticTasks.defaultDeadlineBlocks": "600",
+    "syntheticTasks.appealWindowBlocks": "0",
+    "validators.unbondingPeriodBlocks": "1814400",
+    "validators.workRecencyWindow": "86400",
+    "daRegistry.ephemeralRetention": "1209600",
+    "daRegistry.auditDeadline": "300",
+    "daRegistry.custodyWindow": "259200",
+    "computeChannel.forwardBidCommitWindow": "600",
+    "computeChannel.forwardBidRevealWindow": "600",
+    "computeChannel.daRetention": "1209600",
+    "computeChannel.disputeWindow": "604800",
+    "computeChannel.disputeResponseWindow": "7200",
+    "computeChannel.ackWindow": "600",
+    "computeChannel.toplocEscalationWindow": "7200",
+    "aleph.committeeSeedWindowBlocks": "10"
+  },
+  "calls": {
+    "computeChannel.respondDispute": [
+      "channelId: H256",
+      "leafVersion: PalletComputeChannelTranscriptLeafVersion",
+      "turnIndex: u32",
+      "hIn: H256",
+      "hOut: H256",
+      "gN: u128",
+      "decodePolicyHash: H256",
+      "hIds: H256",
+      "toplocCommitmentHash: H256",
+      "minerRecvMs: u64",
+      "minerDoneMs: u64",
+      "latencyMs: u64",
+      "enclaveSig: [u8;64]",
+      "merklePath: Vec<(H256,bool)>"
+    ],
+    "computeChannel.settle": [
+      "channelId: H256",
+      "finalRoot: H256",
+      "aggregateGn: u128",
+      "claimedMeasuredRoot: H256",
+      "agentReceiptSig: [u8;64]",
+      "transcriptRef: Option<PalletDaRegistryDataRef>",
+      "verifiedTurns: Vec<PalletComputeChannelVerifiedTurn>"
+    ],
+    "computeChannel.forceSettle": [
+      "channelId: H256",
+      "finalRoot: H256",
+      "aggregateGn: u128",
+      "claimedMeasuredRoot: H256",
+      "agentReceiptSig: [u8;64]",
+      "transcriptRef: Option<PalletDaRegistryDataRef>",
+      "verifiedTurns: Vec<PalletComputeChannelVerifiedTurn>"
+    ],
+    "computeChannel.certificateSettle": [
+      "channelId: H256",
+      "finalRoot: H256",
+      "aggregateGn: u128",
+      "claimedMeasuredRoot: H256",
+      "agentReceiptSig: [u8;64]",
+      "certCommitment: H256",
+      "bookkeepingCert: Option<H256>",
+      "transcriptRef: Option<PalletDaRegistryDataRef>",
+      "sampledAudit: Option<PalletComputeChannelSampledAuditArgs>",
+      "meteringCert: Option<H256>"
+    ],
+    "computeChannel.reportToplocMismatch": [
+      "channelId: H256",
+      "miner: AccountId32",
+      "attestations: Vec<HpPouiToplocToplocMismatchAttestation>"
+    ],
+    "computeChannel.resolveToplocEscalation": [
+      "channelId: H256",
+      "clearSigs: Vec<([u8;32],[u8;64])>"
+    ]
+  }
+}

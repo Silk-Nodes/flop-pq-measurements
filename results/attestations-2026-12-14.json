@@ -1,0 +1,27 @@
+{
+  "runtime": "flop-testnet 1014049",
+  "head": 1392883,
+  "layout": [
+    "task_hash: H256",
+    "gn_weight: u64",
+    "latency_ms: u64",
+    "model_hash: H256",
+    "output_hash: H256",
+    "decode_policy_hash: H256",
+    "tee_type: {\"_enum\":[\"IntelTdx\",\"NvidiaHopperCc\",\"NvidiaRubinCc\",\"Simulator\"]}",
+    "quote_verified: bool",
+    "event_log_verified: bool",
+    "hardware_id_hash: H256",
+    "validator_id: [u8;32]",
+    "signature: [u8;64]"
+  ],
+  "thresholdPerBillion": "666666666",
+  "blocksSampled": 40,
+  "flopPouiCalls": {},
+  "note": "script check: short run. The issue figure (0 flopPoui calls in 360 blocks: last 300 plus 60 spread over 1.39M blocks) was measured earlier on 14 Dec with the same counting rule; long runs over the public RPC tend to disconnect.",
+  "issueFigure": {
+    "blocksSampled": 360,
+    "flopPouiCalls": 0,
+    "head": 1390411
+  }
+}
